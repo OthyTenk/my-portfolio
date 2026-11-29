@@ -10,7 +10,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { ProfileType, ProjectType } from "../types";
 import { myPortableTextComponents } from "../utils/portableText";
-import { client } from "../utils/sanity.client";
+import { client, missingDocument } from "../utils/sanity.client";
 import SocialLinkItem from "./components/SocialLinkItem";
 
 /** Newest first, the same order as /projects. */
@@ -27,9 +27,9 @@ const getProjects = async (): Promise<ProjectType[]> => {
   );
 };
 
-const getProfile = async (): Promise<ProfileType[]> => {
+const getProfile = async (): Promise<ProfileType | null> => {
   return client.fetch(
-    groq`*[_type == "profile" ]{
+    groq`*[_type == "profile"][0]{
       _id,
       fullname,
         headline,
@@ -44,8 +44,8 @@ const getProfile = async (): Promise<ProfileType[]> => {
 export const revalidate = 10;
 
 const HomePage = async () => {
-  const [profile, projects] = await Promise.all([getProfile(), getProjects()]);
-  const data = profile[0];
+  const [data, projects] = await Promise.all([getProfile(), getProjects()]);
+  if (!data) throw missingDocument("profile");
 
   return (
     <div className="space-y-16 animate-fade-in">
