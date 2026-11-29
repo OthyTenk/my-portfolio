@@ -81,6 +81,32 @@ export default defineType({
       ],
     }),
     defineField({
+      name: "gallery",
+      title: "Gallery",
+      description:
+        "Extra screenshots shown as a slider on the project page, after the main image.",
+      type: "array",
+      options: { layout: "grid" },
+      of: [
+        defineArrayMember({
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            {
+              name: "alt",
+              title: "Alternative text",
+              type: "string",
+            },
+            {
+              name: "caption",
+              title: "Caption",
+              type: "string",
+            },
+          ],
+        }),
+      ],
+    }),
+    defineField({
       name: "link",
       type: "string",
       title: "Link",

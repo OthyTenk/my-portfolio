@@ -8,3 +8,4 @@ export { HomeCategory } from "./HomeCategory";
 export { Badge } from "./Badge";
 export { StructuredData } from "./StructuredData";
 export { ContactForm } from "./ContactForm";
+export { ProjectGallery } from "./ProjectGallery";

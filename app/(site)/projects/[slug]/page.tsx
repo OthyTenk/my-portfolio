@@ -1,14 +1,13 @@
-import { ProjectType } from "@/app/types";
+import { GalleryImageType, ProjectType } from "@/app/types";
 import { url } from "@/app/utils/constants";
 import { myPortableTextComponents } from "@/app/utils/portableText";
 import { client } from "@/app/utils/sanity.client";
 import { PortableText } from "@portabletext/react";
 import { Metadata } from "next";
 import { groq } from "next-sanity";
-import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
-import { Badge, PageHeader } from "../../components";
+import { Badge, PageHeader, ProjectGallery } from "../../components";
 
 const getProjectDetails = async ({
   slug,
@@ -20,7 +19,7 @@ const getProjectDetails = async ({
         title,
         slug,
         categories[]->,
-        "related": *[_type == "project" && count(categories[@._ref in ^.^.categories[]._ref]) > 0] | order(publishedAt desc, _createdAt desc) [0..5] {
+        "related": *[_type == "project" && _id != ^._id && count(categories[@._ref in ^.^.categories[]._ref]) > 0] | order(date desc, _createdAt desc) [0..5] {
           title,
           slug
         },
@@ -28,7 +27,15 @@ const getProjectDetails = async ({
         description,
         _id,
         link,
-        "imageUrl":image.asset->url
+        "imageUrl":image.asset->url,
+        "imageAlt":image.alt,
+        "gallery": gallery[defined(asset)]{
+          "url": asset->url,
+          alt,
+          caption,
+          "width": asset->metadata.dimensions.width,
+          "height": asset->metadata.dimensions.height
+        }
       }`,
     { slug },
   );
@@ -125,8 +132,22 @@ const page: FC<PageProps> = async ({ params }) => {
     );
   }
 
-  const { title, imageUrl, link, overview, categories, related, description } =
-    project;
+  const {
+    title,
+    imageUrl,
+    imageAlt,
+    gallery,
+    link,
+    overview,
+    categories,
+    related,
+    description,
+  } = project;
+
+  const slides: GalleryImageType[] = [
+    ...(imageUrl ? [{ url: imageUrl, alt: imageAlt || title }] : []),
+    ...(gallery ?? []),
+  ];
 
   return (
     <article className="animate-fade-in space-y-12">
@@ -153,22 +174,8 @@ const page: FC<PageProps> = async ({ params }) => {
         <PageHeader title={title} />
       </header>
 
-      {/* Featured Image */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-[2.5rem] shadow-2xl animate-slide-up">
-        {imageUrl ? (
-          <Image
-            fill
-            src={imageUrl}
-            alt={title}
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400">
-            No Image Available
-          </div>
-        )}
-      </div>
+      {/* Featured image + gallery slider */}
+      <ProjectGallery images={slides} title={title} />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 pt-8">
         {/* Main Content */}
