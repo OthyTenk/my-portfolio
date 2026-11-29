@@ -1,0 +1,23 @@
+# pnpm reads its settings from here (pnpm 11+ ignores the `pnpm` field of package.json).
+
+# Packages whose install scripts may run. esbuild's postinstall only re-checks
+# the platform binary it already gets from its optional dependency, so it stays off.
+allowBuilds:
+  esbuild: false
+
+overrides:
+  # Exact pins in upstream packages; the fixes are in the same major.
+  # @sanity/cli > @vercel/frameworks pins js-yaml 3.13.1.
+  js-yaml@<3.15.2: ^3.15.2
+  # @sanity/vision > styled-components pins postcss 8.4.49.
+  postcss@<8.5.23: ^8.5.34
+  # @tailwindcss/typography pins postcss-selector-parser 6.0.10.
+  postcss-selector-parser@<6.1.5: ^6.1.6
+  # Newer majors, scoped to the one parent that pulls the vulnerable copy
+  # (all three are only used by the sanity CLI, not by the site).
+  # @sanity/runtime-cli itself moved to adm-zip ^0.6.1 in later releases.
+  "@sanity/runtime-cli>adm-zip": ^0.6.1
+  # @oclif/core itself moved to minimatch ^11 in later releases.
+  "@oclif/core>minimatch": ^11.0.1
+  # typeid-js only uses uuid's v7/parse/stringify, unchanged in uuid 11.
+  typeid-js>uuid: ^11.1.1
