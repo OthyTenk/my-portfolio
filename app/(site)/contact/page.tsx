@@ -1,6 +1,6 @@
 import { groq } from "next-sanity";
 import { ProfileType } from "../../types";
-import { client } from "../../utils/sanity.client";
+import { client, missingDocument } from "../../utils/sanity.client";
 import { PageHeader, ContactForm } from "../components";
 import { Metadata } from "next";
 import { url } from "@/app/utils/constants";
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   },
 };
 
-const getProfile = async (): Promise<ProfileType[]> => {
+const getProfile = async (): Promise<ProfileType | null> => {
   return client.fetch(
-    groq`*[_type == "profile" ]{
+    groq`*[_type == "profile"][0]{
       _id,
       fullname,
       headline,
@@ -46,8 +46,8 @@ const getProfile = async (): Promise<ProfileType[]> => {
 export const revalidate = 10;
 
 const ContactPage = async () => {
-  const profile = await getProfile();
-  const data = profile[0];
+  const data = await getProfile();
+  if (!data) throw missingDocument("profile");
 
   const contactItems = [
     {
