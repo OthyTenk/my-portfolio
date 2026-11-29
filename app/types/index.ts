@@ -8,6 +8,14 @@ export type RelatedType = {
   };
 };
 
+export type GalleryImageType = {
+  url: string;
+  alt?: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+};
+
 export type ProjectType = {
   title: string;
   slug: {
@@ -18,6 +26,8 @@ export type ProjectType = {
   link?: string;
   _id: string;
   imageUrl?: string;
+  imageAlt?: string;
+  gallery?: GalleryImageType[];
   categories: CategoryType[];
   related: RelatedType[];
 };

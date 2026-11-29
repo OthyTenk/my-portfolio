@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 const getProjects = async (): Promise<ProjectType[]> => {
   return client.fetch(
-    groq`*[_type == "project" ]{
+    groq`*[_type == "project"] | order(date desc, _createdAt desc) {
         title,
         slug,
         overview,
