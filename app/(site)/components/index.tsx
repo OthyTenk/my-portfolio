@@ -9,3 +9,5 @@ export { Badge } from "./Badge";
 export { StructuredData } from "./StructuredData";
 export { ContactForm } from "./ContactForm";
 export { ProjectGallery } from "./ProjectGallery";
+export { HeroPortrait } from "./HeroPortrait";
+export { ProjectsShowcase } from "./ProjectsShowcase";
