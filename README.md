@@ -1,13 +1,15 @@
 <div align="center">
   <h1>🚀 OkDo's Portfolio</h1>
-  <p>A modern, responsive personal portfolio built with Next.js 15 and Sanity CMS</p>
-  
-  [![Next.js](https://img.shields.io/badge/Next.js-15.5.7-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.3.2-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-  [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.3.5-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-  [![Sanity](https://img.shields.io/badge/Sanity-4.6.1-F03E2F?style=flat-square&logo=sanity)](https://www.sanity.io/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-  [![pnpm](https://img.shields.io/badge/pnpm-10.15.0-F69220?style=flat-square&logo=pnpm)](https://pnpm.io/)
+  <p>A personal portfolio built with Next.js 16 and Sanity CMS — live at <a href="https://ver41.com">ver41.com</a></p>
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![Sanity](https://img.shields.io/badge/Sanity-5.31-F03E2F?style=flat-square&logo=sanity)](https://www.sanity.io/)
+[![pnpm](https://img.shields.io/badge/pnpm-12.23.0-F69220?style=flat-square&logo=pnpm)](https://pnpm.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
 </div>
 
 ---
@@ -20,43 +22,29 @@
 
 ## ✨ Features
 
-- **🎨 Modern Design**: Clean, minimalist UI with dark mode support using `next-themes`
-- **📱 Fully Responsive**: Optimized for all devices from mobile to desktop
-- **⚡ Server-Side Rendering**: Built with Next.js 15 App Router for optimal performance
-- **🗄️ Headless CMS**: Powered by Sanity for easy content management
-- **🎯 Project Showcase**: Dynamic project portfolio with categorization
-- **👤 Profile Management**: Editable bio, social links, and professional information
-- **📊 Analytics**: Integrated with Vercel Analytics for visitor insights
-- **🎭 Rich Content**: Support for Portable Text with custom components
-- **🔍 SEO Optimized**: Meta tags and structured data for better search visibility
-- **⚙️ Type Safety**: Fully typed with TypeScript for robust development
-- **🎨 Tailwind CSS**: Utility-first styling with custom plugins for typography and forms
+- **🎬 Animated hero**: the name rises word by word, the text fades in from a blur, the social links pop in one after another, and the portrait floats inside a turning gradient ring and leans toward the mouse. Everything honours `prefers-reduced-motion`.
+- **🎠 Recent projects carousel** on the home page: newest first, three at a time, a new set every five seconds. It holds still while hovered, focused or off screen, has prev / pause / next buttons, and never turns by itself for visitors who ask for reduced motion.
+- **🗂️ Projects**: `/projects` lists every project newest first. Each project page has a screenshot slider (swipe, arrows, ← → keys, thumbnails, captions), a rich-text write-up and related projects.
+- **🧩 Tech stacks**: projects grouped by technology, with a page per stack at `/tech-stacks/[slug]`.
+- **✉️ Contact form**: messages are saved as `message` documents in Sanity through `/api/contact`.
+- **🗄️ Embedded Sanity Studio** at `/studio`.
+- **🔍 SEO**: per-page metadata, Open Graph and Twitter cards, JSON-LD, `sitemap.xml`, `robots.txt` and a web manifest.
+- **🌗 Dark mode** with `next-themes`, and **📊 Vercel Analytics**.
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-
-- **Framework**: [Next.js 15.5.7](https://nextjs.org/) with App Router
-- **Language**: [TypeScript 5.3.2](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS 3.3.5](https://tailwindcss.com/)
-- **UI Components**: [@headlessui/react 2.2.7](https://headlessui.com/)
-- **Theme**: [next-themes 0.4.6](https://github.com/pacocoursey/next-themes)
-- **Content Rendering**: [@portabletext/react 4.0.3](https://github.com/portabletext/react-portabletext)
-- **Date Formatting**: [date-fns 4.1.0](https://date-fns.org/)
-
-### Backend & CMS
-
-- **CMS**: [Sanity 4.6.1](https://www.sanity.io/)
-- **Sanity Client**: [next-sanity 10.0.16](https://github.com/sanity-io/next-sanity)
-- **Content Management**: Sanity Studio (embedded at `/studio`)
-
-### Analytics & Deployment
-
-- **Analytics**: [@vercel/analytics 1.5.0](https://vercel.com/analytics)
-- **Deployment**: Optimized for [Vercel](https://vercel.com)
-- **Package Manager**: [pnpm 10.15.0](https://pnpm.io/)
+| Area            | Packages                                                                                                                                                                |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework       | [Next.js 16.4.6](https://nextjs.org/) (App Router, Turbopack), [React 19.3](https://react.dev/)                                                                         |
+| Language        | [TypeScript 5.9](https://www.typescriptlang.org/)                                                                                                                       |
+| Styling         | [Tailwind CSS 3.4](https://tailwindcss.com/) with the typography and forms plugins                                                                                      |
+| UI              | [@headlessui/react 2.2](https://headlessui.com/), [next-themes 0.4](https://github.com/pacocoursey/next-themes)                                                          |
+| CMS             | [Sanity 5.31](https://www.sanity.io/), [next-sanity 12.4](https://github.com/sanity-io/next-sanity), [@sanity/image-url 2.2](https://github.com/sanity-io/image-url) |
+| Content         | [@portabletext/react 6.2](https://github.com/portabletext/react-portabletext), [date-fns 4.4](https://date-fns.org/)                                                     |
+| Analytics       | [@vercel/analytics 1.6](https://vercel.com/analytics)                                                                                                                   |
+| Package manager | [pnpm 12.23.0](https://pnpm.io/)                                                                                                                                        |
 
 ---
 
@@ -65,38 +53,32 @@
 ```
 my-portfolio/
 ├── app/
-│   ├── (site)/              # Main site routes
-│   │   ├── components/      # Reusable UI components
-│   │   ├── projects/        # Project showcase pages
-│   │   ├── admin/           # Admin dashboard
-│   │   ├── layout.tsx       # Site layout wrapper
-│   │   └── page.tsx         # Homepage
-│   ├── (studio)/            # Sanity Studio routes
-│   │   └── studio/
-│   │       └── [[...index]]/
-│   ├── schemas/             # Sanity schemas
-│   │   ├── profile.ts       # Profile content type
-│   │   ├── project.ts       # Project content type
-│   │   ├── category.ts      # Category content type
-│   │   └── index.ts         # Schema exports
-│   ├── types/               # TypeScript type definitions
-│   ├── utils/               # Utility functions
-│   │   ├── sanity.client.ts # Sanity client configuration
-│   │   └── flatListHierarchical.ts
-│   ├── layout.tsx           # Root layout
-│   ├── globals.css          # Global styles
-│   └── not-found.tsx        # 404 page
-├── public/
-│   └── images/
-│       └── socials/         # Social media icons
-├── sanity-project/          # Standalone Sanity studio
-├── .github/
-│   └── ISSUE_TEMPLATE/      # GitHub issue templates
-├── sanity.config.ts         # Sanity configuration
-├── next.config.js           # Next.js configuration
-├── tailwind.config.ts       # Tailwind CSS configuration
-├── tsconfig.json            # TypeScript configuration
-└── package.json             # Project dependencies
+│   ├── (site)/                  # The public site
+│   │   ├── components/          # Hero portrait, projects carousel, project gallery, cards, nav…
+│   │   ├── projects/            # /projects and /projects/[slug]
+│   │   ├── tech-stacks/         # /tech-stacks and /tech-stacks/[slug]
+│   │   ├── contact/             # Contact page
+│   │   ├── admin/               # Link to the Studio
+│   │   ├── layout.tsx
+│   │   └── page.tsx             # Home page
+│   ├── (studio)/studio/[[...index]]/  # Embedded Sanity Studio
+│   ├── api/contact/route.ts     # Saves contact messages to Sanity
+│   ├── schemas/                 # Sanity schemas: profile, project, category, message
+│   ├── types/                   # Shared TypeScript types
+│   ├── utils/                   # Sanity client, image URLs, Portable Text components, constants
+│   ├── layout.tsx               # Root layout (fonts, theme, analytics)
+│   ├── globals.css
+│   ├── sitemap.ts, robots.ts, manifest.ts
+│   └── not-found.tsx
+├── public/                      # Static images and social icons
+├── sanity-project/              # Standalone Studio (older schemas, see below)
+├── sanity.config.ts             # Config of the embedded Studio
+├── sanity.types.ts              # Generated Sanity types (`pnpm typegen`)
+├── next.config.ts
+├── tailwind.config.ts           # Theme, colours and animations
+├── pnpm-workspace.yaml          # pnpm settings: allowed build scripts, dependency overrides
+├── vercel.json                  # Vercel install and build commands
+└── package.json
 ```
 
 ---
@@ -105,246 +87,118 @@ my-portfolio/
 
 ### Prerequisites
 
-- **Node.js** 20.x or higher
-- **pnpm** 10.15.0 (or npm/yarn)
-- **Sanity Account** (free at [sanity.io](https://www.sanity.io))
+- **Node.js** 20.9 or newer (22 LTS recommended)
+- **pnpm 12.23.0** — pinned in `package.json`. With Corepack enabled (`corepack enable`) the pinned version runs automatically. pnpm 10 and older cannot read this lockfile.
+- A **Sanity** project ([sanity.io](https://www.sanity.io), free)
 
-### Installation
+### Setup
 
-1. **Clone the repository**
+1. **Clone and install**
 
    ```bash
    git clone https://github.com/OthyTenk/my-portfolio.git
    cd my-portfolio
-   ```
-
-2. **Install dependencies**
-
-   ```bash
    pnpm install
-   # or
-   npm install
    ```
 
-3. **Set up Sanity CMS**
-
-   Navigate to the sanity-project directory:
+2. **Configure the environment**
 
    ```bash
-   cd sanity-project
+   cp .env.example .env.local
    ```
 
-   Login to Sanity and create a new project:
+   | Variable                         | Purpose                                                                            |
+   | -------------------------------- | ---------------------------------------------------------------------------------- |
+   | `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Sanity project ID                                                                  |
+   | `NEXT_PUBLIC_SANITY_DATASET`     | Dataset, e.g. `production`                                                         |
+   | `NEXT_PUBLIC_SANITY_API_VERSION` | API version date, e.g. `2026-01-17`                                                |
+   | `SANITY_API_TOKEN`               | A token with write access; only the contact form uses it. Keep it out of the repo. |
 
-   ```bash
-   npx sanity@latest login
-   npx sanity@latest init
-   ```
+3. **Allow the Studio's origin in Sanity**
 
-   Follow the prompts to:
-   - Create a new project or select an existing one
-   - Choose the "Clean" template
-   - Set dataset to "production"
+   In [sanity.io/manage](https://www.sanity.io/manage) → your project → API → CORS origins, add `http://localhost:3000` (and later your production URL) **with credentials allowed**. Without it `/studio` asks you to register the studio instead of loading.
 
-4. **Configure Sanity credentials**
-
-   Update `sanity.config.ts` with your project credentials:
-
-   ```typescript
-   export default defineConfig({
-     name: "sanity-project",
-     title: "Your Portfolio",
-     projectId: "YOUR_PROJECT_ID", // Get from sanity.io
-     dataset: "production",
-     // ... rest of config
-   });
-   ```
-
-5. **Run the development server**
-
-   In the main project directory:
+4. **Run it**
 
    ```bash
    pnpm dev
-   # or
-   npm run dev
    ```
 
-   In a separate terminal, run Sanity Studio:
+   - Site: [http://localhost:3000](http://localhost:3000)
+   - Studio: [http://localhost:3000/studio](http://localhost:3000/studio)
 
-   ```bash
-   cd sanity-project
-   pnpm dev
-   # or
-   npm run dev
-   ```
+### Scripts
 
-6. **Access the application**
-   - **Portfolio Site**: [http://localhost:3000](http://localhost:3000)
-   - **Sanity Studio (embedded)**: [http://localhost:3000/studio](http://localhost:3000/studio)
-   - **Sanity Studio (standalone)**: [http://localhost:3333](http://localhost:3333)
+| Command        | What it does                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`     | Development server                                                                                                         |
+| `pnpm build`   | Production build                                                                                                           |
+| `pnpm start`   | Serve the production build                                                                                                 |
+| `pnpm typegen` | Regenerate `sanity.types.ts` from the schemas                                                                              |
+| `pnpm lint`    | Currently broken: Next.js 16 removed `next lint`, and `.eslintrc.json` predates ESLint 9's flat config. Use `tsc --noEmit`. |
 
 ---
 
-## 📝 Content Management
+## 📝 Content Model
 
-### Creating Content in Sanity Studio
+Everything on the site is edited in the Studio:
 
-1. **Profile Information**
-   - Navigate to Studio → Profile
-   - Add your personal information, bio, profile picture
-   - Configure social media links (GitHub, LinkedIn, Twitter)
-   - Upload your resume (optional)
+- **Profile** — name, headline, bio (Portable Text), photo, email and social links. The home page uses the first profile.
+- **Project** — title, slug, short overview, description (Portable Text with images), main image, **gallery** (extra screenshots with alt text and a caption, shown in the slider after the main image), live link, tech-stack categories and **date** (sorts the lists, newest first).
+- **Category** — a technology, optionally under a parent group (e.g. _React.js_ under _Framework & library_), with an icon.
+- **Message** — written by the contact form.
 
-2. **Projects**
-   - Navigate to Studio → Projects
-   - Click "Create" to add a new project
-   - Fill in project details:
-     - Title & Slug
-     - Overview/Description
-     - Project Image
-     - Live Link
-     - Categories
-     - Date
-
-3. **Categories**
-   - Navigate to Studio → Categories
-   - Create parent categories (e.g., "Frontend", "Backend")
-   - Create child categories for specific technologies
-   - Add category images/icons
+`sanity-project/` holds a standalone Studio with an older copy of the schemas (no project description or gallery). The embedded Studio at `/studio` uses `app/schemas` and is the one to edit content with.
 
 ---
 
 ## 🎨 Customization
 
-### Styling
+- **Colours, fonts and animations**: `tailwind.config.ts`. The hero and carousel animations (`reveal-up`, `blur-in`, `pop-in`, `portrait-in`, `float`, `drift`, `spin-slow`, `shine`, `slide-in-left/right`) are defined there.
+- **Global styles and dark mode**: `app/globals.css` and the `dark:` variants in components.
+- **Site URL** used in metadata and the sitemap: `app/utils/constants.ts`.
 
-Customize the theme in `tailwind.config.ts`:
+---
 
-```typescript
-const config: Config = {
-  theme: {
-    extend: {
-      colors: {
-        // Add your custom colors
-      },
-      // Add custom fonts, spacing, etc.
-    },
-  },
-};
-```
+## 🔒 Dependencies & Security
 
-### Dark Mode
-
-The portfolio includes a built-in dark mode toggle. Customize dark mode colors in:
-
-- `app/layout.tsx` - Root theme setup
-- `app/globals.css` - Global dark mode styles
-- Component-level Tailwind classes using `dark:` prefix
+- `pnpm audit` reports no known vulnerabilities.
+- `pnpm-workspace.yaml` holds the dependency **overrides** that patch vulnerable packages pinned deep in Sanity's CLI, styled-components and the Tailwind typography plugin; each one has a comment saying why. (pnpm 11+ no longer reads the `pnpm` field of `package.json`.)
+- pnpm 12's supply-chain defaults are on: a package version published less than a day ago is not installed, and dependency build scripts only run when listed under `allowBuilds`.
 
 ---
 
 ## 🚢 Deployment
 
-### Deploy to Vercel (Recommended)
+The site is deployed on [Vercel](https://vercel.com).
 
-1. **Push your code to GitHub**
+1. Import the repository in Vercel. Next.js is detected automatically.
+2. Add the four environment variables above to the Vercel project.
+3. Add the production URL to the Sanity project's CORS origins (with credentials) so `/studio` works there.
 
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
-
-2. **Import to Vercel**
-   - Visit [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Vercel will auto-detect Next.js settings
-   - Add environment variables if needed
-   - Deploy!
-
-3. **Deploy Sanity Studio**
-   ```bash
-   cd sanity-project
-   pnpm run deploy
-   # or
-   npm run deploy
-   ```
-
-### Environment Variables
-
-If using external APIs or services, create a `.env.local` file:
-
-```env
-NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
-NEXT_PUBLIC_SANITY_DATASET=production
-SANITY_API_TOKEN=your_api_token (for mutations)
-```
-
----
-
-## 📊 Analytics
-
-This portfolio includes Vercel Analytics for tracking visitor metrics. To enable:
-
-1. **Enable in Vercel Dashboard**
-   - Navigate to your project in Vercel
-   - Go to Analytics tab
-   - Enable Analytics
-
-2. **Already integrated** via `@vercel/analytics/react` in `app/layout.tsx`
+`vercel.json` runs the install and build with **pnpm 12.23.0** via `npx`, because the pnpm bundled with Vercel's build image cannot read a pnpm 12 lockfile. When you change `packageManager` in `package.json`, change the version in `vercel.json` too.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please follow these steps:
-
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+2. Create a branch (`git checkout -b feat/amazing-feature`)
+3. Commit your changes
+4. Push the branch and open a pull request
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and development process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT — see [LICENSE](LICENSE).
 
 ---
 
 ## 👨‍💻 Author
 
-**OkDo**
+**OkDo** — [GitHub @OthyTenk](https://github.com/OthyTenk) · [ver41.com](https://ver41.com)
 
-- GitHub: [@OthyTenk](https://github.com/OthyTenk)
-- Portfolio: [Live Demo](https://your-portfolio-url.vercel.app)
-
----
-
-## 🙏 Acknowledgments
-
-- [Next.js](https://nextjs.org/) for the amazing React framework
-- [Sanity.io](https://www.sanity.io/) for the flexible headless CMS
-- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework
-- [Vercel](https://vercel.com/) for seamless deployment and hosting
-
----
-
-## 📞 Support
-
-If you have any questions or run into issues, please:
-
-- Open an [Issue](https://github.com/OthyTenk/my-portfolio/issues)
-- Check existing [Discussions](https://github.com/OthyTenk/my-portfolio/discussions)
-- Review the [Security Policy](SECURITY.md)
-
----
-
-<div align="center">
-  <p>Made with ❤️ by OkDo</p>
-  <p>⭐ Star this repo if you found it helpful!</p>
-</div>
+Questions or problems: open an [issue](https://github.com/OthyTenk/my-portfolio/issues). Security reports: see [SECURITY.md](SECURITY.md).
